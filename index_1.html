@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log-Based Debugging &amp; Integration-Failure Task Suite — Mahankali Pavan</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2230; --line:#2a3140;
+    --ink:#e8edf4; --muted:#9aa7b8; --accent:#4f8cff; --accent2:#33d6a6;
+    --warn:#ffb454; --code:#0b0e13;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{padding:60px 0 34px;border-bottom:1px solid var(--line);
+    background:radial-gradient(1200px 400px at 20% -10%,rgba(79,140,255,.14),transparent 60%)}
+  .eyebrow{color:var(--accent2);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 12px}
+  h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+  .lede{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 22px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    padding:6px 12px;border-radius:999px;font-size:13px}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#04122e;
+    font-weight:700;padding:11px 18px;border-radius:10px;margin:18px 12px 0 0}
+  .cta.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:24px;margin:0 0 8px;letter-spacing:-.01em}
+  h2 .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:10px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;gap:16px}
+  @media(min-width:680px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:3px 9px;border-radius:6px;margin-bottom:10px}
+  .t-starter{background:rgba(51,214,166,.15);color:var(--accent2)}
+  .t-int{background:rgba(79,140,255,.15);color:var(--accent)}
+  .t-adv{background:rgba(255,180,84,.16);color:var(--warn)}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;
+    font-size:13px;line-height:1.55}
+  code{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+  .flow{font-family:ui-monospace,monospace;color:var(--muted);font-size:13px;white-space:pre;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .ok{color:var(--accent2);font-weight:700}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{position:relative;padding:0 0 16px 42px;color:var(--muted)}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;
+    width:28px;height:28px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);
+    color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:13px}
+  .steps b{color:var(--ink)}
+  footer{padding:32px 0 60px;color:var(--muted);font-size:13px}
+  .kpi{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
+  .kpi div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:120px}
+  .kpi b{display:block;font-size:24px;color:var(--ink)}
+  .kpi span{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Case Study · AI Training Data Engineering</p>
+    <h1>Log-Based Debugging &amp; Integration-Failure Task Suite</h1>
+    <p class="lede">A runnable suite of authentic engineering incidents that train and evaluate AI coding
+      agents on real production debugging — reading logs, tracing faults through a codebase, and shipping
+      a fix that a deterministic harness can verify.</p>
+    <div class="meta">
+      <span class="chip">Python · FastAPI</span>
+      <span class="chip">Docker Compose</span>
+      <span class="chip">pytest · httpx ASGI</span>
+      <span class="chip">GitHub Actions CI</span>
+      <span class="chip">Rubric-graded</span>
+    </div>
+    <div>
+      <a class="cta" href="https://github.com/pavan057/debug-task-suite">View on GitHub →</a>
+      <a class="cta ghost" href="#tasks">See the tasks</a>
+    </div>
+    <div class="kpi">
+      <div><b>5</b><span>authored incidents</span></div>
+      <div><b>4</b><span>failure categories</span></div>
+      <div><b>100%</b><span>machine-checkable rubrics</span></div>
+      <div><b>CI ✓</b><span>reproduce → fix, verified</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">01</span>The problem</h2>
+    <p class="sub">What makes engineering evaluation data hard.</p>
+    <p style="max-width:720px">Training and grading AI agents on real engineering work needs tasks that are
+    <b>authentic</b> (real logs, real code paths, not toy puzzles), <b>objective</b> (a fix either passes the
+    tests or it doesn't), and <b>calibrated</b> (hard enough to be worth grading). Most hand-written debugging
+    prompts fail at least one of these — they grade on "looks reasonable," leak the answer in the prompt, or
+    can't actually be run. This project is a reference pattern for producing tasks that satisfy all three.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">02</span>The system under test</h2>
+    <p class="sub">Two real services with a strict integration contract.</p>
+    <div class="flow">        POST /orders                         POST /charge
+ client ─────────────►  orders-api  ──────────────────────────►  payments-service
+                        (FastAPI :8000)                            (FastAPI :8001)
+                            │                                          │
+                            └─ structured logs ─┐        ┌─ status codes ┘
+                                                ▼        ▼
+                             observability/ (dashboard.json · alert-payload.json)</div>
+    <p style="margin-top:16px">Tests wire the two services together <b>in-process</b> via <code>httpx.ASGITransport</code>,
+    so the real request/response path — serialization, status codes, validation — is exercised with no sockets.
+    The suite runs identically on a laptop and in CI.</p>
+  </div>
+</section>
+
+<section id="tasks">
+  <div class="wrap">
+    <h2><span class="n">03</span>The five incidents</h2>
+    <p class="sub">Each drops the agent into a different failure mode and a different kind of signal.</p>
+    <div class="grid g2">
+      <div class="card"><span class="tag t-starter">Starter · wired ✓</span>
+        <h3>01 · Broken API contract</h3>
+        <p>Orders confirm but customers are never charged. A renamed field makes payments 422 — the caller
+        is sending <code>amount</code> where the contract requires <code>amount_cents</code>.</p></div>
+      <div class="card"><span class="tag t-int">Intermediate</span>
+        <h3>02 · Expired auth token</h3>
+        <p>Charges 401 only after the token TTL; a restart "fixes" it for another 15 minutes. The client
+        caches a token forever and never refreshes.</p></div>
+      <div class="card"><span class="tag t-int">Intermediate</span>
+        <h3>03 · Config drift</h3>
+        <p>Every order fails after a deploy, yet payments is healthy when hit directly. <code>PAYMENTS_URL</code>
+        points at the wrong port — connection refused before any HTTP call.</p></div>
+      <div class="card"><span class="tag t-adv">Advanced</span>
+        <h3>04 · Misrouted queue</h3>
+        <p>Throughput SLO collapses to zero with <b>no error logs at all</b>. Producer publishes to
+        <code>orders.v2</code>; the consumer still listens on <code>orders.v1</code>. Metric-only reasoning.</p></div>
+      <div class="card"><span class="tag t-adv">Advanced</span>
+        <h3>05 · Broken rollback</h3>
+        <p>Intermittent 500s after a half-applied migration. Migrated and un-migrated rows coexist; the read
+        path assumes every row has the new column.</p></div>
+      <div class="card" style="background:var(--panel2)">
+        <h3>Every task ships…</h3>
+        <p><code>prompt.md</code> (the incident) · <code>rubric.md</code> (root cause, scored + anti-cheat) ·
+        <code>difficulty.yaml</code> (calibration knobs) · <code>bug.patch</code> / <code>solution.patch</code>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">04</span>The verification harness</h2>
+    <p class="sub">A task is only sound if it both reproduces and is fixable — proven, not asserted.</p>
+    <ol class="steps">
+      <li><b>Seed the fault.</b> Apply <code>bug.patch</code> and run the suite — it must go <b>red</b>. If a
+      seeded fault still passes, the task doesn't reproduce and fails validation.</li>
+      <li><b>Apply the reference solution.</b> The author's own verified fix (<code>solution.patch</code>) goes on.</li>
+      <li><b>Confirm green.</b> The suite must pass — proving the fix is correct and the rubric is accurate.</li>
+    </ol>
+    <pre><code>$ ./scripts/verify_task.sh 01-broken-contract
+== [01-broken-contract] seeding fault ==
+== reproducing (tests are EXPECTED to fail) ==   ok: fault reproduces (tests red)
+== applying reference solution ==
+== verifying fix (tests are EXPECTED to pass) ==  .....  [100%]
+<span class="ok">PASS: reproduces cleanly and the reference solution turns the suite green.</span></code></pre>
+    <p>GitHub Actions runs the baseline suite plus this harness on every push, so the worked example stays green.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">05</span>What each part demonstrates</h2>
+    <p class="sub">The suite is organized around the skills an engineering task-author needs.</p>
+    <table>
+      <tr><th>Capability</th><th>Where it lives in the repo</th></tr>
+      <tr><td>Authoring realistic integration-failure / log-debugging tasks</td><td><code>tasks/*/prompt.md</code></td></tr>
+      <tr><td>Machine-checkable scoring rubrics with live verification</td><td><code>tasks/*/rubric.md</code> · <code>tests/</code> · <code>scripts/verify_task.sh</code></td></tr>
+      <tr><td>Task environments (code, logs, alerts, system state)</td><td><code>services/</code> · <code>docker-compose.yml</code> · <code>observability/</code></td></tr>
+      <tr><td>Solving each task end-to-end to validate it</td><td><code>solution.patch</code> + green harness run</td></tr>
+      <tr><td>Difficulty calibration</td><td><code>tasks/*/difficulty.yaml</code></td></tr>
+      <tr><td>Reviewing &amp; correcting AI-drafted material</td><td><code>review-notes.md</code></td></tr>
+      <tr><td>Git &amp; code-review fluency</td><td>one reviewable patch per task</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="n">06</span>Run it yourself</h2>
+    <pre><code>pip install -r requirements.txt
+python -m pytest                              # baseline: system healthy (green)
+./scripts/verify_task.sh 01-broken-contract   # seed → reproduce → fix → prove
+
+git apply tasks/01-broken-contract/bug.patch  # attempt it like an agent would
+python -m pytest                              # now red — diagnose from the logs</code></pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Mahankali Pavan</b> — Software Engineer · AI Training Task Author &amp; Platform Reliability<br>
+    <a href="https://github.com/pavan057/debug-task-suite">github.com/pavan057/debug-task-suite</a> ·
+    <a href="mailto:mahankalipavan03@gmail.com">mahankalipavan03@gmail.com</a> · MIT Licensed
+  </div>
+</footer>
+</body>
+</html>
